@@ -22,20 +22,30 @@ npm run preview # serve dist locally
 
 ## Docker
 
-Build and run with Compose (serves on **http://localhost:8080** by default):
+### Image on GitHub Container Registry (GHCR)
+
+This repo includes [`.github/workflows/docker-publish.yml`](.github/workflows/docker-publish.yml). It **builds and pushes** `ghcr.io/<lowercase-owner>/copy-dashboard:latest` when you push to **`main`** or **`master`**, or when you run the workflow manually (**Actions → Publish Docker image to GHCR → Run workflow**).
+
+1. Push these files to GitHub and wait for the workflow to finish (green check on the commit).
+2. Optional: on GitHub open **Packages** → **copy-dashboard** → **Package settings** → set visibility to **Public** so `docker pull` works without `docker login`.
+3. On your machine:
 
 ```bash
-docker compose up --build
+export GHCR_OWNER=your-github-username   # lowercase, same as in the package URL
+docker compose pull && docker compose up -d
 ```
 
-Override the host port: `COPY_DASHBOARD_PORT=3000 docker compose up --build`.
+Open **http://localhost:8081** (change with `COPY_DASHBOARD_PORT`). See [`.env.example`](.env.example).
 
-Or build and run the image directly:
+If the package is **private**, run `docker login ghcr.io` first (GitHub PAT with `read:packages`).
+
+### Build locally (no GitHub registry)
 
 ```bash
-docker build -t copy-dashboard .
-docker run --rm -p 8080:80 copy-dashboard
+docker compose -f docker-compose.build.yml up --build
 ```
+
+Or: `docker build -t copy-dashboard .` then `docker run --rm -p 8081:80 copy-dashboard`.
 
 The container serves the static production build with nginx. Data still lives in the **browser** (`localStorage`), not on the server.
 

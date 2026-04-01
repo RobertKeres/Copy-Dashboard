@@ -1,9 +1,19 @@
+# Pulls the image from GitHub Container Registry after the "Publish Docker image to GHCR"
+# workflow has run on this repo (push to main/master, or run workflow manually).
+#
+# Set GHCR_OWNER to the GitHub username or org that owns the package (lowercase).
+# Example: GHCR_OWNER=octocat docker compose pull && docker compose up -d
+#
+# Private packages: docker login ghcr.io -u USERNAME (use a PAT with read:packages).
+#
+# Local build without registry: docker compose -f docker-compose.build.yml up --build
+
 services:
   copy-dashboard:
-    build: .
-    image: copy-dashboard:latest
+    image: ghcr.io/${GHCR_OWNER:-your-github-username}/copy-dashboard:${COPY_DASHBOARD_TAG:-latest}
+    pull_policy: always
     ports:
-      - "${COPY_DASHBOARD_PORT:-8080}:80"
+      - "${COPY_DASHBOARD_PORT:-8081}:80"
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://127.0.0.1/"]
