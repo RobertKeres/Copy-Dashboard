@@ -1,0 +1,276 @@
+{
+  "version": 1,
+  "dashboards": [
+    {
+      "id": "a2ad6734-38e3-47f4-8256-a7b8312385c1",
+      "label": "Getting Started",
+      "emoji": "📋",
+      "widgets": [
+        {
+          "id": "06936c17-a456-409c-b842-d731ff07401a",
+          "type": "basic",
+          "x": 22,
+          "y": 58,
+          "width": 227,
+          "height": 121,
+          "zIndex": 38,
+          "minimized": false,
+          "title": "",
+          "text": "Welcome to Copy Dashboard!"
+        },
+        {
+          "id": "57876f9f-9dbe-468c-b4dd-4345e5c96a5f",
+          "type": "variable",
+          "x": 262,
+          "y": 56,
+          "width": 281,
+          "height": 198,
+          "zIndex": 92,
+          "minimized": false,
+          "title": "",
+          "template": "Variable Widgets allow for dynamic copying \nHello{{Var1}}!",
+          "variableOrder": [
+            "1642394c-348c-4222-8a97-9d6a6417b65d"
+          ],
+          "variables": {
+            "1642394c-348c-4222-8a97-9d6a6417b65d": {
+              "placeholderLabel": "Var1",
+              "inputValue": "New User",
+              "colorIndex": 0
+            }
+          }
+        },
+        {
+          "id": "59069522-ec61-4e09-ba5c-eb89fa0ed53d",
+          "type": "list",
+          "x": 553,
+          "y": 53,
+          "width": 531,
+          "height": 412,
+          "zIndex": 46,
+          "minimized": false,
+          "title": "",
+          "columns": [
+            {
+              "id": "3b534f45-6fba-4158-b188-41ce3bc3d367",
+              "label": "Example",
+              "copyEnabled": true,
+              "order": 0,
+              "widthPx": null
+            }
+          ],
+          "rows": [
+            {
+              "id": "5e9436aa-c997-4278-aaa3-a90497e156e0",
+              "cells": {
+                "3b534f45-6fba-4158-b188-41ce3bc3d367": "List Widgets allow for table creation"
+              },
+              "order": 0
+            },
+            {
+              "id": "402df7bc-20bd-4103-9057-c2947f9151f2",
+              "cells": {
+                "3b534f45-6fba-4158-b188-41ce3bc3d367": "The checkbox next to the column name determines if that column is copied when clicked"
+              },
+              "order": 1
+            }
+          ]
+        },
+        {
+          "id": "32e806c0-d8d5-494b-8b50-db36e842818b",
+          "type": "basic",
+          "x": 30,
+          "y": 281,
+          "width": 505,
+          "height": 184,
+          "zIndex": 97,
+          "minimized": false,
+          "title": "Wow a title!",
+          "text": "You can add a title to widgets by double clicking the header menu."
+        }
+      ]
+    },
+    {
+      "id": "ed3568cc-d37f-4625-8874-c53226bb2dfd",
+      "label": "Example Dashboard",
+      "emoji": "📋",
+      "widgets": [
+        {
+          "id": "d305bb0b-41f9-4794-9209-99004e80d648",
+          "type": "basic",
+          "x": 19,
+          "y": 17,
+          "width": 220,
+          "height": 120,
+          "zIndex": 31,
+          "minimized": false,
+          "title": "Lenny Face",
+          "text": "( ͡° ͜ʖ ͡°)"
+        },
+        {
+          "id": "1dd3afd7-6f3d-465c-8a99-f247e680d894",
+          "type": "basic",
+          "x": 257,
+          "y": 17,
+          "width": 269,
+          "height": 122,
+          "zIndex": 32,
+          "minimized": false,
+          "title": "Table Flip",
+          "text": "(ノ° ͜ʖ ͡°)ノ︵┻┻"
+        },
+        {
+          "id": "a2b7a27d-3a8f-42b4-9813-c66bf38ccd18",
+          "type": "basic",
+          "x": 19,
+          "y": 181,
+          "width": 120,
+          "height": 249,
+          "zIndex": 33,
+          "minimized": false,
+          "title": "",
+          "text": "™"
+        },
+        {
+          "id": "a57037d8-5956-489a-8224-7f7fb9437cdb",
+          "type": "basic",
+          "x": 152,
+          "y": 182,
+          "width": 120,
+          "height": 124,
+          "zIndex": 54,
+          "minimized": false,
+          "title": "",
+          "text": "©"
+        },
+        {
+          "id": "00918a76-e274-4e1b-86bc-02683cc8d756",
+          "type": "basic",
+          "x": 153,
+          "y": 312,
+          "width": 120,
+          "height": 120,
+          "zIndex": 53,
+          "minimized": false,
+          "title": "",
+          "text": "®"
+        },
+        {
+          "id": "7fb9eba3-9d5b-43a8-aa5c-022158f3a714",
+          "type": "basic",
+          "x": 21,
+          "y": 510,
+          "width": 120,
+          "height": 120,
+          "zIndex": 49,
+          "minimized": false,
+          "title": "",
+          "text": "x̄"
+        },
+        {
+          "id": "68de1372-d581-4ba6-97d5-e3b0f8cebaad",
+          "type": "basic",
+          "x": 281,
+          "y": 510,
+          "width": 120,
+          "height": 120,
+          "zIndex": 46,
+          "minimized": false,
+          "title": "",
+          "text": "σ"
+        },
+        {
+          "id": "3ecaa242-4c38-4583-b9bc-d9ea88f28eed",
+          "type": "basic",
+          "x": 415,
+          "y": 509,
+          "width": 120,
+          "height": 120,
+          "zIndex": 47,
+          "minimized": false,
+          "title": "",
+          "text": "Σ"
+        },
+        {
+          "id": "b0011bd3-3a9a-44e6-89b6-7994171e8d39",
+          "type": "basic",
+          "x": 151,
+          "y": 511,
+          "width": 120,
+          "height": 120,
+          "zIndex": 45,
+          "minimized": false,
+          "title": "",
+          "text": "μ"
+        },
+        {
+          "id": "f7b976c1-c625-4180-8ae3-eef8fec98b04",
+          "type": "basic",
+          "x": 22,
+          "y": 653,
+          "width": 120,
+          "height": 120,
+          "zIndex": 52,
+          "minimized": false,
+          "title": "",
+          "text": "π"
+        },
+        {
+          "id": "2deee8f0-a4f4-41a8-aa96-29328c08f31d",
+          "type": "basic",
+          "x": 151,
+          "y": 653,
+          "width": 120,
+          "height": 120,
+          "zIndex": 57,
+          "minimized": false,
+          "title": "",
+          "text": "∇"
+        },
+        {
+          "id": "5ec35362-6330-4236-b232-0ed45180af78",
+          "type": "basic",
+          "x": 283,
+          "y": 653,
+          "width": 120,
+          "height": 120,
+          "zIndex": 62,
+          "minimized": false,
+          "title": "",
+          "text": "α"
+        },
+        {
+          "id": "ac82a7ec-f008-4fd9-aabb-883475b73266",
+          "type": "basic",
+          "x": 415,
+          "y": 655,
+          "width": 120,
+          "height": 120,
+          "zIndex": 66,
+          "minimized": false,
+          "title": "",
+          "text": "β"
+        },
+        {
+          "id": "47bdec38-638f-4f91-ae70-ec6e3f2b1649",
+          "type": "basic",
+          "x": 547,
+          "y": 655,
+          "width": 120,
+          "height": 120,
+          "zIndex": 68,
+          "minimized": false,
+          "title": "",
+          "text": "γ"
+        }
+      ]
+    }
+  ],
+  "activeDashboardId": "a2ad6734-38e3-47f4-8256-a7b8312385c1",
+  "ui": {
+    "sidebarCollapsed": false,
+    "themeId": "light",
+    "listRowDelimiter": "tab",
+    "customDelimiter": ""
+  }
+}
