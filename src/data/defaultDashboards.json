@@ -271,6 +271,7 @@
     "sidebarCollapsed": false,
     "themeId": "light",
     "listRowDelimiter": "tab",
-    "customDelimiter": ""
+    "customDelimiter": "",
+    "snapToGrid": false
   }
 }

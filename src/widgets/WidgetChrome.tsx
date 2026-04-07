@@ -9,7 +9,8 @@ import {
 import { Rnd } from "react-rnd";
 import { Minus, Pencil, X } from "lucide-react";
 import type { Widget } from "@/types/schema";
-import { useDashboardActions } from "@/state/store";
+import { useDashboardActions, useStore } from "@/state/store";
+import { LAYOUT_GRID_PX, snapScalar } from "@/utils/grid";
 
 type Props = {
   widget: Widget;
@@ -18,6 +19,8 @@ type Props = {
   onEditingChange: (v: boolean) => void;
   /** Extra row(s) above body (e.g. variable inputs) */
   headerExtra?: React.ReactNode;
+  /** Extra controls in the header strip (e.g. clear image) */
+  headerToolbarExtra?: React.ReactNode;
   children: React.ReactNode;
 };
 
@@ -28,10 +31,13 @@ export const WidgetChrome = forwardRef<HTMLDivElement, Props>(function WidgetChr
     editing,
     onEditingChange,
     headerExtra,
+    headerToolbarExtra,
     children,
   },
   ref
 ) {
+  const { state } = useStore();
+  const snap = state.ui.snapToGrid;
   const { updateWidget, removeWidget, bringForward } = useDashboardActions();
   const onMouseDown = useCallback(() => {
     bringForward(dashboardId, widget.id);
@@ -83,6 +89,12 @@ export const WidgetChrome = forwardRef<HTMLDivElement, Props>(function WidgetChr
       minHeight={100}
       bounds="parent"
       dragHandleClassName="widget-drag-handle"
+      {...(snap
+        ? {
+            dragGrid: [LAYOUT_GRID_PX, LAYOUT_GRID_PX] as [number, number],
+            resizeGrid: [LAYOUT_GRID_PX, LAYOUT_GRID_PX] as [number, number],
+          }
+        : {})}
       enableResizing={{
         top: true,
         right: true,
@@ -95,18 +107,22 @@ export const WidgetChrome = forwardRef<HTMLDivElement, Props>(function WidgetChr
       }}
       style={{ zIndex: widget.zIndex }}
       onDragStop={(_e, d) => {
-        updateWidget(dashboardId, widget.id, {
-          x: d.x,
-          y: d.y,
-        });
+        const x = snap ? snapScalar(d.x) : d.x;
+        const y = snap ? snapScalar(d.y) : d.y;
+        updateWidget(dashboardId, widget.id, { x, y });
       }}
       onResizeStop={(_e, _dir, refEl, _delta, pos) => {
-        updateWidget(dashboardId, widget.id, {
-          width: parseFloat(refEl.style.width),
-          height: parseFloat(refEl.style.height),
-          x: pos.x,
-          y: pos.y,
-        });
+        let width = parseFloat(refEl.style.width);
+        let height = parseFloat(refEl.style.height);
+        let x = pos.x;
+        let y = pos.y;
+        if (snap) {
+          width = Math.max(120, snapScalar(width));
+          height = Math.max(100, snapScalar(height));
+          x = snapScalar(x);
+          y = snapScalar(y);
+        }
+        updateWidget(dashboardId, widget.id, { width, height, x, y });
       }}
       onMouseDown={onMouseDown}
     >
@@ -160,6 +176,7 @@ export const WidgetChrome = forwardRef<HTMLDivElement, Props>(function WidgetChr
             className="widget-controls"
             onMouseDown={(e) => e.stopPropagation()}
           >
+            {headerToolbarExtra}
             <button
               type="button"
               className="widget-control-btn icon-btn"

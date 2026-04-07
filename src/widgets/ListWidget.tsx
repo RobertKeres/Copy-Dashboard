@@ -958,9 +958,9 @@ export function ListWidgetView({ widget, dashboardId, onToast }: Props) {
                               }}
                             >
                               {isEditing ? (
-                                <input
-                                  type="text"
+                                <textarea
                                   autoFocus
+                                  rows={1}
                                   value={val}
                                   onChange={(e) =>
                                     setCell(r.id, c.id, e.target.value)
@@ -974,9 +974,11 @@ export function ListWidgetView({ widget, dashboardId, onToast }: Props) {
                                       setEditCell(null);
                                     }
                                   }}
+                                  title="Enter: new line · Escape: stop editing"
                                   style={{
                                     width: "100%",
                                     minWidth: 0,
+                                    minHeight: 30,
                                     boxSizing: "border-box",
                                     padding: "6px 8px",
                                     borderRadius: 6,
@@ -985,6 +987,9 @@ export function ListWidgetView({ widget, dashboardId, onToast }: Props) {
                                     outline: "none",
                                     fontSize: 13,
                                     color: "var(--text)",
+                                    resize: "none",
+                                    fontFamily: "inherit",
+                                    lineHeight: 1.35,
                                   }}
                                   aria-label={`Edit ${c.label}`}
                                 />
@@ -1014,6 +1019,8 @@ export function ListWidgetView({ widget, dashboardId, onToast }: Props) {
                                     borderRadius: 6,
                                     wordBreak: "break-word",
                                     overflowWrap: "anywhere",
+                                    whiteSpace: "pre-wrap",
+                                    tabSize: 4,
                                     cursor: "default",
                                     outline: "none",
                                     color: "var(--text)",
@@ -1087,9 +1094,9 @@ export function ListWidgetView({ widget, dashboardId, onToast }: Props) {
                                   }}
                                 >
                                   {isEditing ? (
-                                    <input
-                                      type="text"
+                                    <textarea
                                       autoFocus
+                                      rows={1}
                                       value={val}
                                       onChange={(e) =>
                                         setCell(r.id, c.id, e.target.value)
@@ -1103,9 +1110,11 @@ export function ListWidgetView({ widget, dashboardId, onToast }: Props) {
                                           setEditCell(null);
                                         }
                                       }}
+                                      title="Enter: new line · Escape: stop editing"
                                       style={{
                                         width: "100%",
                                         minWidth: 0,
+                                        minHeight: 30,
                                         boxSizing: "border-box",
                                         padding: "6px 8px",
                                         borderRadius: 6,
@@ -1114,6 +1123,9 @@ export function ListWidgetView({ widget, dashboardId, onToast }: Props) {
                                         outline: "none",
                                         fontSize: 13,
                                         color: "var(--text)",
+                                        resize: "none",
+                                        fontFamily: "inherit",
+                                        lineHeight: 1.35,
                                       }}
                                       aria-label={`Edit ${c.label}`}
                                     />
@@ -1143,6 +1155,8 @@ export function ListWidgetView({ widget, dashboardId, onToast }: Props) {
                                         borderRadius: 6,
                                         wordBreak: "break-word",
                                         overflowWrap: "anywhere",
+                                        whiteSpace: "pre-wrap",
+                                        tabSize: 4,
                                         cursor: "default",
                                         outline: "none",
                                         color: "var(--text)",

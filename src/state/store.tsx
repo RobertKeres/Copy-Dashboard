@@ -305,6 +305,47 @@ export function useDashboardActions() {
       },
       [dispatch, state.activeDashboardId, state.dashboards]
     ),
+    pasteBasicWidget: useCallback(
+      (
+        canvas: CanvasAreaSize | undefined,
+        payload: { text?: string; imageDataUrl?: string }
+      ) => {
+        const dashId = state.activeDashboardId;
+        if (!dashId) return;
+        const hasImg = Boolean(payload.imageDataUrl);
+        const hasText =
+          payload.text !== undefined && payload.text.length > 0;
+        if (!hasImg && !hasText) return;
+        const wid = newId();
+        let w: Widget = createBasicWidget(wid);
+        if (hasImg) {
+          w = {
+            ...w,
+            text: hasText ? payload.text! : "",
+            imageDataUrl: payload.imageDataUrl,
+            width: 320,
+            height: 260,
+          };
+        } else {
+          w = { ...w, text: payload.text! };
+        }
+        const dash = state.dashboards.find((d) => d.id === dashId);
+        const maxZ =
+          dash?.widgets.reduce((m, x) => Math.max(m, x.zIndex), 0) ?? 0;
+        w = { ...w, zIndex: maxZ + 1 };
+        if (canvas && canvas.width > 0 && canvas.height > 0) {
+          const pos = centerWidgetInCanvas(
+            canvas.width,
+            canvas.height,
+            w.width,
+            w.height
+          );
+          w = { ...w, ...pos };
+        }
+        dispatch({ type: "ADD_WIDGET", dashboardId: dashId, widget: w });
+      },
+      [dispatch, state.activeDashboardId, state.dashboards]
+    ),
     updateWidget: useCallback(
       (
         dashboardId: string,
@@ -357,6 +398,7 @@ export function widgetSummaryLabel(w: Widget, maxLen = 28): string {
     return name.length > maxLen ? name.slice(0, maxLen) + "…" : name;
   }
   if (w.type === "basic") {
+    if (w.imageDataUrl) return "Image";
     const t = w.text.trim() || "Basic";
     return t.length > maxLen ? t.slice(0, maxLen) + "…" : t;
   }

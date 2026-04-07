@@ -62,6 +62,8 @@ const basicWidgetSchema = z.object({
   /** Optional label in the header; shown on minimized chips when set. */
   title: z.string().max(120).default(""),
   text: z.string(),
+  /** Pasted or imported image as a data URL (e.g. data:image/png;base64,...). */
+  imageDataUrl: z.string().optional(),
 });
 
 const variableWidgetSchema = z.object({
@@ -164,6 +166,7 @@ const uiSchema = z.object({
   themeId: z.enum(THEME_IDS),
   listRowDelimiter: z.enum(LIST_DELIMITERS),
   customDelimiter: z.string(),
+  snapToGrid: z.boolean().default(false),
 });
 
 export type AppUI = z.infer<typeof uiSchema>;
@@ -182,6 +185,7 @@ export const defaultUI: AppUI = {
   themeId: "light",
   listRowDelimiter: "tab",
   customDelimiter: "",
+  snapToGrid: false,
 };
 
 export function createDefaultDashboard(id: string): Dashboard {

@@ -365,8 +365,8 @@ export function VariableWidgetView({ widget, dashboardId, onToast }: Props) {
           minHeight: 0,
           overflow: allowScroll ? "auto" : "hidden",
           display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
+          alignItems: "flex-start",
+          justifyContent: "flex-start",
           padding: "8px 12px 12px",
           cursor: editing ? "text" : "pointer",
         }}
@@ -408,6 +408,8 @@ export function VariableWidgetView({ widget, dashboardId, onToast }: Props) {
               lineHeight: 1.4,
               color: "var(--text)",
               fontFamily: "inherit",
+              whiteSpace: "pre-wrap",
+              tabSize: 4,
               overflow: allowScroll ? "auto" : "hidden",
             }}
           />
@@ -418,13 +420,13 @@ export function VariableWidgetView({ widget, dashboardId, onToast }: Props) {
               width: "100%",
               boxSizing: "border-box",
               display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
+              alignItems: "flex-start",
+              justifyContent: "flex-start",
               flexWrap: "wrap",
               gap: 4,
               fontSize,
               lineHeight: 1.4,
-              textAlign: "center",
+              textAlign: "left",
               wordBreak: "break-word",
             }}
           >
@@ -434,7 +436,14 @@ export function VariableWidgetView({ widget, dashboardId, onToast }: Props) {
               displayParts.map((part, i) => {
                 if (part.type === "text") {
                   return (
-                    <span key={i} style={{ color: "var(--text)" }}>
+                    <span
+                      key={i}
+                      style={{
+                        color: "var(--text)",
+                        whiteSpace: "pre-wrap",
+                        tabSize: 4,
+                      }}
+                    >
                       {part.value}
                     </span>
                   );
@@ -451,6 +460,8 @@ export function VariableWidgetView({ widget, dashboardId, onToast }: Props) {
                     style={{
                       color: v?.inputValue ? col : phCol,
                       fontWeight: 500,
+                      whiteSpace: "pre-wrap",
+                      tabSize: 4,
                     }}
                   >
                     {show}

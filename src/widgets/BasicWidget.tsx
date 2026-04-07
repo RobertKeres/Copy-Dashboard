@@ -1,7 +1,13 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { ImageOff } from "lucide-react";
 import { useAutoFitFontSize } from "@/hooks/useAutoFitFontSize";
 import { useClickOutside } from "@/hooks/useClickOutside";
-import { copyText } from "@/utils/clipboard";
+import {
+  copyImageDataUrl,
+  copyText,
+  fileToDataUrl,
+  getImageFileFromDataTransfer,
+} from "@/utils/clipboard";
 import type { BasicWidget as BasicWidgetType } from "@/types/schema";
 import { useDashboardActions } from "@/state/store";
 import { WidgetChrome } from "./WidgetChrome";
@@ -23,7 +29,13 @@ export function BasicWidgetView({ widget, dashboardId, onToast }: Props) {
 
   textRef.current = text;
 
-  const displayKey = text.trim() ? text : "Click to copy";
+  const hasImage = Boolean(widget.imageDataUrl);
+
+  const displayKey = hasImage
+    ? `${widget.imageDataUrl ?? ""}\0${text.trim() ? text : "caption"}`
+    : text.trim()
+      ? text
+      : "Click to copy";
 
   const displayFit = useAutoFitFontSize(
     measureRef,
@@ -31,7 +43,7 @@ export function BasicWidgetView({ widget, dashboardId, onToast }: Props) {
     displayKey,
     widget.width,
     widget.height,
-    { enabled: !editing, max: 160 }
+    { enabled: !editing && !hasImage, max: 160 }
   );
 
   const editFit = useAutoFitFontSize(
@@ -40,11 +52,19 @@ export function BasicWidgetView({ widget, dashboardId, onToast }: Props) {
     text,
     widget.width,
     widget.height,
-    { mode: "self", enabled: editing, max: 160 }
+    { mode: "self", enabled: editing && !hasImage, max: 160 }
   );
 
-  const fontSize = editing ? editFit.fontSize : displayFit.fontSize;
-  const allowScroll = editing ? editFit.allowScroll : displayFit.allowScroll;
+  const fontSize =
+    hasImage && !editing ? 13 : editing && hasImage ? 13 : editing ? editFit.fontSize : displayFit.fontSize;
+  const allowScroll =
+    hasImage && !editing
+      ? true
+      : editing
+        ? hasImage
+          ? true
+          : editFit.allowScroll
+        : displayFit.allowScroll;
 
   useEffect(() => {
     setText(widget.text);
@@ -84,14 +104,38 @@ export function BasicWidgetView({ widget, dashboardId, onToast }: Props) {
     [editing, persistText]
   );
 
+  const clearImage = useCallback(() => {
+    updateWidget(dashboardId, widget.id, { imageDataUrl: undefined });
+  }, [dashboardId, updateWidget, widget.id]);
+
   const onCopy = useCallback(async () => {
     if (editing) return;
     try {
-      await copyText(text);
+      if (widget.imageDataUrl) {
+        await copyImageDataUrl(widget.imageDataUrl);
+      } else {
+        await copyText(text);
+      }
     } catch {
       onToast("Could not copy to clipboard");
     }
-  }, [editing, onToast, text]);
+  }, [editing, onToast, text, widget.imageDataUrl]);
+
+  const headerToolbarExtra =
+    editing && widget.imageDataUrl ? (
+      <button
+        type="button"
+        className="widget-control-btn icon-btn"
+        title="Remove image"
+        aria-label="Remove image"
+        onClick={(e) => {
+          e.stopPropagation();
+          clearImage();
+        }}
+      >
+        <ImageOff size={15} strokeWidth={1.75} />
+      </button>
+    ) : null;
 
   return (
     <WidgetChrome
@@ -100,6 +144,7 @@ export function BasicWidgetView({ widget, dashboardId, onToast }: Props) {
       dashboardId={dashboardId}
       editing={editing}
       onEditingChange={onEditingChange}
+      headerToolbarExtra={headerToolbarExtra}
     >
       <div
         ref={measureRef}
@@ -109,9 +154,11 @@ export function BasicWidgetView({ widget, dashboardId, onToast }: Props) {
           minHeight: 0,
           overflow: allowScroll ? "auto" : "hidden",
           display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
+          flexDirection: "column",
+          alignItems: "stretch",
+          justifyContent: "flex-start",
           padding: "10px 12px",
+          gap: 8,
           cursor: editing ? "text" : "pointer",
         }}
         role="button"
@@ -128,11 +175,37 @@ export function BasicWidgetView({ widget, dashboardId, onToast }: Props) {
           if (!editing) setEditing(true);
         }}
       >
+        {widget.imageDataUrl ? (
+          <img
+            src={widget.imageDataUrl}
+            alt={widget.title.trim() || ""}
+            draggable={false}
+            style={{
+              flex: editing ? "0 1 auto" : "1 1 0",
+              minHeight: editing ? 80 : 48,
+              maxHeight: editing ? 200 : "none",
+              width: "100%",
+              objectFit: "contain",
+              userSelect: "none",
+              pointerEvents: "none",
+            }}
+          />
+        ) : null}
         {editing ? (
           <textarea
             ref={textareaRef}
             value={text}
             onChange={(e) => setText(e.target.value)}
+            onPaste={(e) => {
+              const file = getImageFileFromDataTransfer(e.clipboardData);
+              if (!file) return;
+              e.preventDefault();
+              void fileToDataUrl(file)
+                .then((url) =>
+                  updateWidget(dashboardId, widget.id, { imageDataUrl: url })
+                )
+                .catch(() => onToast("Could not read pasted image"));
+            }}
             onBlur={() => {
               persistText(text);
               setEditing(false);
@@ -140,15 +213,17 @@ export function BasicWidgetView({ widget, dashboardId, onToast }: Props) {
             onClick={(e) => e.stopPropagation()}
             style={{
               width: "100%",
-              height: "100%",
-              minHeight: 80,
+              flex: hasImage ? "0 0 auto" : "1 1 0",
+              minHeight: hasImage ? 56 : 80,
               resize: "none",
               border: "none",
               background: "transparent",
               outline: "none",
               fontSize,
               lineHeight: 1.35,
-              textAlign: "center",
+              textAlign: "left",
+              whiteSpace: "pre-wrap",
+              tabSize: 4,
               overflow: allowScroll ? "auto" : "hidden",
             }}
             aria-label="Widget text"
@@ -159,14 +234,17 @@ export function BasicWidgetView({ widget, dashboardId, onToast }: Props) {
             style={{
               width: "100%",
               boxSizing: "border-box",
+              flex: hasImage ? "0 0 auto" : "1 1 0",
               fontSize,
               lineHeight: 1.35,
-              textAlign: "center",
+              textAlign: "left",
+              whiteSpace: "pre-wrap",
+              tabSize: 4,
               wordBreak: "break-word",
               color: "var(--text)",
             }}
           >
-            {text || "Click to copy"}
+            {text || (hasImage ? "" : "Click to copy")}
           </div>
         )}
       </div>

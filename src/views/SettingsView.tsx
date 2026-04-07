@@ -134,7 +134,7 @@ export function SettingsView({ onBack }: { onBack: () => void }) {
         Settings
       </h1>
       <p style={{ color: "var(--text-muted)", margin: "0 0 32px", fontSize: 14 }}>
-        Themes, import/export, and list copy behavior.
+        Themes, layout, import/export, and list copy behavior.
       </p>
 
       <section style={{ marginBottom: 36 }}>
@@ -166,6 +166,29 @@ export function SettingsView({ onBack }: { onBack: () => void }) {
             </button>
           ))}
         </div>
+      </section>
+
+      <section style={{ marginBottom: 36 }}>
+        <h2 style={{ fontSize: 15, fontWeight: 600, margin: "0 0 12px" }}>
+          Layout
+        </h2>
+        <p style={{ fontSize: 13, color: "var(--text-muted)", margin: "0 0 12px" }}>
+          When enabled, widgets snap to a 16px grid while dragging and resizing.
+        </p>
+        <button
+          type="button"
+          onClick={() => setUI({ snapToGrid: !state.ui.snapToGrid })}
+          style={{
+            padding: "10px 18px",
+            borderRadius: 12,
+            border: "1px solid var(--border)",
+            background: state.ui.snapToGrid ? "var(--hover-bg)" : "transparent",
+            fontSize: 13,
+            color: "var(--text)",
+          }}
+        >
+          Snap to grid: {state.ui.snapToGrid ? "On" : "Off"}
+        </button>
       </section>
 
       <section style={{ marginBottom: 36 }}>
